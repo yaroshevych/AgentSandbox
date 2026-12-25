@@ -49,9 +49,10 @@ You can combine multiple agents and tech stacks. For example, you can use Claude
 ./agents codex     # launch Codex
 ./agents pi        # launch Pi
 ./agents opencode  # launch OpenCode
+./agents build     # rebuild after changing the Dockerfile
 ```
 
-The container image is built by the installer. If you change the `Dockerfile`, run `docker build -t agentsandbox .` to rebuild.
+The container image is built by the installer. If you change the `Dockerfile`, run `./agents build` to rebuild. Generated launchers share the `agentsandbox` image name, so rebuild when switching between projects with different Dockerfiles. To fetch the latest Pi package, run `./agents build --no-cache`; a normal rebuild can reuse Docker’s cached install layer.
 
 ## Non-interactive install
 

@@ -447,6 +447,7 @@ EOF
     fi
 
     printf '\ncase "${1:-}" in\n'
+    printf '    build) shift; docker build "$@" -t "$IMAGE" -f "$SCRIPT_DIR/Dockerfile" "$SCRIPT_DIR" ;;\n'
 
     for agent in $agents; do
         case "$agent" in
